@@ -17,6 +17,7 @@ DEFAULT_SETTINGS = {
     "storeName": "Katalog Mainan",
     "storeDescription": "Temukan mainan edukatif pilihan untuk menemani si kecil belajar warna, fokus, kreativitas, dan motorik halus.",
     "sellerPhone": "6282393007549",
+    "sellerAddress": "Trenggalek, Trenggalek Kota",
     "bankName": "Bank BRI",
     "bankNumber": "655901029647537",
     "bankHolder": "Mega Arum Listiana P",
@@ -85,6 +86,7 @@ class Handler(SimpleHTTPRequestHandler):
         name = str(payload.get("storeName", "")).strip()
         description = str(payload.get("storeDescription", "")).strip()
         seller_phone = re.sub(r"\D", "", str(payload.get("sellerPhone", "")))
+        seller_address = str(payload.get("sellerAddress", DEFAULT_SETTINGS["sellerAddress"])).strip()
         bank_name = str(payload.get("bankName", "")).strip()
         bank_number = re.sub(r"\D", "", str(payload.get("bankNumber", "")))
         bank_holder = str(payload.get("bankHolder", "")).strip()
@@ -100,6 +102,8 @@ class Handler(SimpleHTTPRequestHandler):
             raise ValueError("Deskripsi toko wajib diisi (maksimal 500 karakter).")
         if not re.fullmatch(r"62\d{8,15}", seller_phone):
             raise ValueError("Nomor WhatsApp penjual tidak valid.")
+        if not seller_address or len(seller_address) > 240:
+            raise ValueError("Alamat penjual wajib diisi (maksimal 240 karakter).")
         if not bank_name or len(bank_name) > 50:
             raise ValueError("Nama bank wajib diisi (maksimal 50 karakter).")
         if not re.fullmatch(r"\d{6,30}", bank_number):
@@ -110,6 +114,7 @@ class Handler(SimpleHTTPRequestHandler):
             "storeName": name,
             "storeDescription": description,
             "sellerPhone": seller_phone,
+            "sellerAddress": seller_address,
             "bankName": bank_name,
             "bankNumber": bank_number,
             "bankHolder": bank_holder,
@@ -139,6 +144,14 @@ class Handler(SimpleHTTPRequestHandler):
             emoji = str(item.get("emoji", "🧸")).strip() or "🧸"
             image = str(item.get("image", ""))
             price = item.get("price")
+            package_contents = item.get("packageContents", [])
+            functions = item.get("functions", [])
+            if not isinstance(package_contents, list) or not isinstance(functions, list):
+                raise ValueError("Isi paket dan fungsi produk harus berupa daftar.")
+            if any(not isinstance(value, str) or not value.strip() or len(value.strip()) > 150 for value in package_contents + functions):
+                raise ValueError("Setiap isi paket dan fungsi harus berupa teks maksimal 150 karakter.")
+            if len(package_contents) > 20 or len(functions) > 20:
+                raise ValueError("Isi paket dan fungsi maksimal 20 item.")
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", product_id) or product_id in seen_ids:
                 raise ValueError("ID produk tidak valid atau duplikat.")
             if not name or len(name) > 120 or category not in ("Mainan Laminasi", "Mainan Kardus"):
@@ -155,6 +168,8 @@ class Handler(SimpleHTTPRequestHandler):
             result.append({
                 "id": product_id, "name": name, "category": category, "price": price,
                 "badge": badge, "emoji": emoji, "desc": description, "image": image,
+                "packageContents": [value.strip() for value in package_contents],
+                "functions": [value.strip() for value in functions],
             })
         return result
 

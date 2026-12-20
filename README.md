@@ -6,9 +6,9 @@ Website katalog mainan dengan pengelolaan produk dan info toko melalui panel adm
 
 1. Buka **Settings → Pages** pada repository ini.
 2. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-3. Setelah beberapa menit, situs tersedia di `https://mainurizky12-prog.github.io/katalogmainananak/`.
+3. Setelah beberapa menit, situs tersedia di `https://mainanhandmadegalek.github.io/katalogmainananak/`.
 
-GitHub Pages melayani situs statis gratis. Admin tetap dapat mengunggah foto dan mengubah deskripsi produk; perubahan disimpan sebagai commit ke `products.json` pada repository ini. Pengaturan toko disimpan ke `settings.json`.
+GitHub Pages melayani situs statis gratis. Admin tetap dapat mengunggah foto dan mengubah deskripsi, isi paket, serta fungsi/manfaat produk; perubahan disimpan sebagai commit ke `products.json` pada repository ini. Pengaturan toko termasuk alamat asal pengiriman disimpan ke `settings.json`.
 
 ### Akses admin
 
