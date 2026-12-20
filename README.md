@@ -2,14 +2,21 @@
 
 Website katalog mainan dengan pengelolaan produk dan info toko melalui panel admin.
 
-## Deploy gratis ke Render
+## Situs publik gratis dengan GitHub Pages
 
-1. Masuk ke [Render](https://render.com/) dan pilih **New → Blueprint**.
-2. Hubungkan repository `mainurizky12-prog/katalogmainananak`.
-3. Saat diminta, isi `ADMIN_PASSWORD` sebagai secret. Nilai ini tidak disimpan di repository.
-4. Deploy blueprint. Render akan memberikan URL publik `*.onrender.com`.
+1. Buka **Settings → Pages** pada repository ini.
+2. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
+3. Setelah beberapa menit, situs tersedia di `https://mainurizky12-prog.github.io/katalogmainananak/`.
 
-Render Free menggunakan penyimpanan sementara untuk file katalog dan info toko. Produk, gambar, dan pengaturan yang diubah admin dapat kembali ke versi awal saat service dimulai ulang atau di-deploy ulang. Untuk penyimpanan yang tetap, pasang persistent disk berbayar atau pindahkan data ke database/storage persisten.
+GitHub Pages melayani situs statis gratis. Admin tetap dapat mengunggah foto dan mengubah deskripsi produk; perubahan disimpan sebagai commit ke `products.json` pada repository ini. Pengaturan toko disimpan ke `settings.json`.
+
+### Akses admin
+
+1. Buat [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) untuk repository ini saja.
+2. Beri izin **Contents: Read and write**.
+3. Di situs, buka **Admin** dan masukkan token tersebut. Token hanya disimpan sementara di memori tab browser, tidak ditulis ke repository atau local storage; login ulang diperlukan setelah refresh.
+
+Repository ini publik. Katalog, foto produk, dan pengaturan toko yang disimpan di sini juga publik. Jangan membuat token dengan akses ke repository lain atau izin yang lebih luas dari yang diperlukan.
 
 ## Menjalankan lokal
 
